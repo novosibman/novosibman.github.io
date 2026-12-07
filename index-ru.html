@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uoyan Toolz — Онлайн-инструменты для разработчиков и дизайнеров</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Бесплатные браузерные утилиты для дизайнеров и разработчиков: палитра цветов, графический редактор, SVG иконки, JSON форматтер, конструктор сайтов.">
+    <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://novosibman.github.io/index-ru.html">
     <link rel="alternate" hreflang="en" href="https://novosibman.github.io/">
     <link rel="alternate" hreflang="ru" href="https://novosibman.github.io/index-ru.html">
@@ -13,7 +14,7 @@
     <meta property="og:description" content="Бесплатные браузерные утилиты для дизайнеров и разработчиков: палитра цветов, графический редактор, SVG иконки, JSON форматтер, конструктор сайтов.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://novosibman.github.io/index-ru.html">
-    <meta property="og:image" content="https://novosibman.github.io/uoyan_logo_wide.png">
+    <meta property="og:image" content="https://novosibman.github.io/assets/uoyan_logo_wide_transp.png">
 
     <style>
         /* Critical init/fallback styles to prevent FOUC and layout shifts */
@@ -27,6 +28,7 @@
             overflow-x: hidden;
         }
         #webgl-canvas {
+            background-color: #030712;
             position: fixed;
             inset: 0;
             width: 100vw;
@@ -47,7 +49,7 @@
             margin-bottom: 1.5rem;
         }
         .brand-logo {
-            height: 36px;
+            height: 60px;
             width: auto;
             display: block;
         }
@@ -172,7 +174,6 @@
         }
     </style>
 
-    <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="styles.css"></noscript>
 </head>
 <body>
@@ -181,7 +182,7 @@
     <div class="container">
         <div class="top-bar">
             <a href="https://novosibman.github.io/index-ru.html" class="brand-link">
-                <img src="uoyan_logo_wide.png" alt="Uoyan Toolz" class="brand-logo" height="36">
+                <img src="assets/uoyan_logo_wide_transp.png" alt="Uoyan Toolz" class="brand-logo" height="36">
             </a>
             <nav class="lang-switch" aria-label="Language">
                 <a href="index.html">EN</a>
@@ -190,7 +191,7 @@
         </div>
 
         <header class="site-header">
-            <h1 class="site-title">Уоян Тулз — Каталог веб-инструментов</h1>
+            <h1 class="site-title">Каталог веб-инструментов</h1>
             <p class="site-description">Модульные браузерные утилиты для дизайна, графики и разработки. Работают полностью локально в вашем браузере без отправки файлов на сервер. Поскольку хранилище браузера может быть очищено автоматически, регулярно скачивайте и сохраняйте проекты из браузера на свое устройство.</p>
             <div class="site-contacts">Автор: Руслан Щербаков &bull; Связь: novosibman(AT)gmail.com</div>
         </header>
