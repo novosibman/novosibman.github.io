@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>https://novosibman.github.io/toolz/sitemap.xml</loc>
-  </sitemap>
-</sitemapindex>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://novosibman.github.io/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novosibman.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://novosibman.github.io/index-ru.html"/>
+  </url>
+
+  <url>
+    <loc>https://novosibman.github.io/index-ru.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://novosibman.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://novosibman.github.io/index-ru.html"/>
+  </url>
+
+  <url>
+    <loc>https://novosibman.github.io/toolz/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>
