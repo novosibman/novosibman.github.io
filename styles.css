@@ -1,0 +1,200 @@
+/* Extended & Enhanced Styles (loaded asynchronously on top of Critical CSS) */
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #030712;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.35);
+    border-radius: 5px;
+    border: 2px solid #030712;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 240, 255, 0.65);
+}
+
+/* Glassmorphism & Backdrop Blur */
+.site-header,
+.tool-card {
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.site-header {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle top cyber highlight line on header */
+.site-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+    opacity: 0.75;
+}
+
+/* Language Switcher Enhancements */
+.lang-switcher {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.lang-btn {
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.lang-btn:not(.active):hover {
+    color: #f8fafc;
+    background: rgba(56, 189, 248, 0.14);
+}
+
+.lang-btn.active {
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+}
+
+/* Site Contacts Pill Hover */
+.site-contacts {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-contacts:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+}
+
+.site-contacts a {
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.site-contacts a:hover {
+    color: #00f0ff;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+}
+
+/* Tool Card Hover & Interactive Effects */
+.tool-card {
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.tool-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(0, 240, 255, 0.7);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65),
+                0 0 25px rgba(0, 240, 255, 0.18);
+}
+
+/* Preview Image Zoom & Overlay Shine */
+.tool-preview-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-preview-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(3, 7, 18, 0.65) 100%);
+    opacity: 0.7;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.tool-preview-img {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.tool-card:hover .tool-preview-img {
+    transform: scale(1.05);
+    filter: brightness(1.08);
+}
+
+.tool-card:hover .tool-preview-link::after {
+    opacity: 0.35;
+}
+
+/* Tool Icon Glow on Card Hover */
+.tool-icon {
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.tool-card:hover .tool-icon {
+    background: rgba(0, 240, 255, 0.18);
+    border-color: #00f0ff;
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
+    transform: scale(1.05);
+}
+
+/* Tool Title Transition */
+.tool-name {
+    transition: color 0.25s ease;
+}
+
+.tool-card:hover .tool-name {
+    color: #ffffff;
+}
+
+/* Launch Button Interactive States */
+.tool-link {
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                transform 0.2s ease;
+}
+
+.tool-link:hover {
+    background: linear-gradient(90deg, #38bdf8, #00f0ff);
+    border-color: #00f0ff;
+    color: #020617;
+    box-shadow: 0 0 22px rgba(0, 240, 255, 0.55);
+}
+
+.tool-link:active {
+    transform: scale(0.98);
+}
+
+/* Focus Accessibility */
+.tool-link:focus-visible,
+.lang-btn:focus-visible,
+.site-contacts a:focus-visible,
+.tool-preview-link:focus-visible {
+    outline: 2px solid #00f0ff;
+    outline-offset: 3px;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .tool-card,
+    .tool-preview-img,
+    .tool-icon,
+    .tool-link,
+    .lang-btn {
+        transition: none;
+    }
+
+    .tool-card:hover {
+        transform: none;
+    }
+
+    .tool-card:hover .tool-preview-img {
+        transform: none;
+    }
+}

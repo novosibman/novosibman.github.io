@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uoyan Toolz — Онлайн-инструменты для разработчиков и дизайнеров</title>
+    <meta name="description" content="Бесплатные браузерные утилиты для дизайнеров и разработчиков: палитра цветов, графический редактор, SVG иконки, JSON форматтер, конструктор сайтов.">
+    <link rel="canonical" href="https://novosibman.github.io/index-ru.html">
+    <link rel="alternate" hreflang="en" href="https://novosibman.github.io/">
+    <link rel="alternate" hreflang="ru" href="https://novosibman.github.io/index-ru.html">
+    <link rel="alternate" hreflang="x-default" href="https://novosibman.github.io/">
+    <meta property="og:title" content="Uoyan Toolz — Онлайн-инструменты для разработчиков и дизайнеров">
+    <meta property="og:description" content="Бесплатные браузерные утилиты для дизайнеров и разработчиков: палитра цветов, графический редактор, SVG иконки, JSON форматтер, конструктор сайтов.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://novosibman.github.io/index-ru.html">
+    <meta property="og:image" content="https://novosibman.github.io/uoyan_logo_wide.png">
+
+    <style>
+        /* Critical init/fallback styles to prevent FOUC and layout shifts */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #030712;
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        #webgl-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            display: block;
+            pointer-events: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .brand-logo {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+        .lang-switch {
+            display: inline-flex;
+            gap: 0.5rem;
+        }
+        .lang-switch a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: rgba(15, 23, 42, 0.75);
+        }
+        .lang-switch a.active {
+            color: #030712;
+            background: #38bdf8;
+            border-color: #38bdf8;
+        }
+        .site-header {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            margin-bottom: 3rem;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+        }
+        .site-title {
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: #38bdf8;
+        }
+        .site-description {
+            max-width: 680px;
+            margin: 0 auto 1.25rem;
+            color: #94a3b8;
+        }
+        .site-contacts {
+            font-size: 0.9rem;
+            color: #38bdf8;
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.75rem;
+        }
+        .tool-card {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .tool-preview-link {
+            display: block;
+            aspect-ratio: 16 / 9;
+            background: #0f172a;
+            overflow: hidden;
+        }
+        .tool-preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .tool-content {
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .tool-icon {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.12);
+            color: #00f0ff;
+            flex-shrink: 0;
+        }
+        .tool-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+        .tool-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .tool-description {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+        .tool-link {
+            display: inline-block;
+            text-align: center;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #38bdf8;
+            background: rgba(56, 189, 248, 0.15);
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+
+    <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="styles.css"></noscript>
+</head>
+<body>
+    <canvas id="webgl-canvas"></canvas>
+
+    <div class="container">
+        <div class="top-bar">
+            <a href="https://novosibman.github.io/index-ru.html" class="brand-link">
+                <img src="uoyan_logo_wide.png" alt="Uoyan Toolz" class="brand-logo" height="36">
+            </a>
+            <nav class="lang-switch" aria-label="Language">
+                <a href="index.html">EN</a>
+                <a href="index-ru.html" class="active">RU</a>
+            </nav>
+        </div>
+
+        <header class="site-header">
+            <h1 class="site-title">Уоян Тулз — Каталог веб-инструментов</h1>
+            <p class="site-description">Модульные браузерные утилиты для дизайна, графики и разработки. Работают полностью локально в вашем браузере без отправки файлов на сервер.</p>
+            <div class="site-contacts">Автор: Руслан Щербаков &bull; Связь: novosibman(AT)gmail.com</div>
+        </header>
+
+        <main class="tools-grid">
+
+            <article class="tool-card">
+                <a href="https://novosibman.github.io/toolz/#/toolz/color-picker" class="tool-preview-link" aria-label="Палитра и инспектор цвета">
+                    <img src="assets/preview-color-picker.png" alt="Палитра и инспектор цвета" class="tool-preview-img" loading="lazy" width="640" height="360">
+                </a>
+                <div class="tool-content">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
+                        </div>
+                        <h2 class="tool-name">Палитра и инспектор цвета</h2>
+                    </div>
+                    <p class="tool-description">Удобный выбор цвета, конвертация форматов (HEX, RGB, HSL, CMYK), проверка контрастности и подбор гармоничных палитр.</p>
+                    <a href="https://novosibman.github.io/toolz/#/toolz/color-picker" class="tool-link">Запустить инструмент &rarr;</a>
+                </div>
+            </article>
+            <article class="tool-card">
+                <a href="https://novosibman.github.io/toolz/#/toolz/image-editor" class="tool-preview-link" aria-label="Графический редактор">
+                    <img src="assets/preview-image-editor.png" alt="Графический редактор" class="tool-preview-img" loading="lazy" width="640" height="360">
+                </a>
+                <div class="tool-content">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"></path><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"></path></svg>
+                        </div>
+                        <h2 class="tool-name">Графический редактор</h2>
+                    </div>
+                    <p class="tool-description">Рисование кистями, добавление фигур и текста, применение фильтров и сохранение проектов прямо в браузере.</p>
+                    <a href="https://novosibman.github.io/toolz/#/toolz/image-editor" class="tool-link">Запустить инструмент &rarr;</a>
+                </div>
+            </article>
+            <article class="tool-card">
+                <a href="https://novosibman.github.io/toolz/#/toolz/icon-maker" class="tool-preview-link" aria-label="Редактор иконок">
+                    <img src="assets/preview-icon-maker.png" alt="Редактор иконок" class="tool-preview-img" loading="lazy" width="640" height="360">
+                </a>
+                <div class="tool-content">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M12 8v8"></path><path d="m8.5 14 7-4"></path><path d="m8.5 10 7 4"></path></svg>
+                        </div>
+                        <h2 class="tool-name">Редактор иконок</h2>
+                    </div>
+                    <p class="tool-description">Пиксельная студия для создания иконок и фавиконок (16–256px) с симметрией, палитрами и экспортом в .ICO, SVG и PNG.</p>
+                    <a href="https://novosibman.github.io/toolz/#/toolz/icon-maker" class="tool-link">Запустить инструмент &rarr;</a>
+                </div>
+            </article>
+            <article class="tool-card">
+                <a href="https://novosibman.github.io/toolz/#/toolz/svg-editor" class="tool-preview-link" aria-label="SVG Редактор">
+                    <img src="assets/preview-svg-editor.png" alt="SVG Редактор" class="tool-preview-img" loading="lazy" width="640" height="360">
+                </a>
+                <div class="tool-content">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"></path><rect x="3" y="14" width="7" height="7" rx="1"></rect><circle cx="17.5" cy="17.5" r="3.5"></circle></svg>
+                        </div>
+                        <h2 class="tool-name">SVG Редактор</h2>
+                    </div>
+                    <p class="tool-description">Создание и редактирование векторных фигур и кривых с привязкой к сетке и экспортом в SVG или PNG.</p>
+                    <a href="https://novosibman.github.io/toolz/#/toolz/svg-editor" class="tool-link">Запустить инструмент &rarr;</a>
+                </div>
+            </article>
+            <article class="tool-card">
+                <a href="https://novosibman.github.io/toolz/#/toolz/immersive-effects" class="tool-preview-link" aria-label="Лаборатория WebGL-эффектов">
+                    <img src="assets/preview-immersive-effects.png" alt="Лаборатория WebGL-эффектов" class="tool-preview-img" loading="lazy" width="640" height="360">
+                </a>
+                <div class="tool-content">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
+                        </div>
+                        <h2 class="tool-name">Лаборатория WebGL-эффектов</h2>
+                    </div>
+                    <p class="tool-description">Генератор интерактивных шейдерных и волновых анимаций для сайтов с настройкой параметров в реальном времени.</p>
+                    <a href="https://novosibman.github.io/toolz/#/toolz/immersive-effects" class="tool-link">Запустить инструмент &rarr;</a>
+                </div>
+            </article>
+            <article class="tool-card">
+                <a href="https://novosibman.github.io/toolz/#/toolz/pdf-maker" class="tool-preview-link" aria-label="PDF Мейкер">
+                    <img src="assets/preview-pdf-maker.png" alt="PDF Мейкер" class="tool-preview-img" loading="lazy" width="640" height="360">
+                </a>
+                <div class="tool-content">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                        </div>
+                        <h2 class="tool-name">PDF Мейкер</h2>
+                    </div>
+                    <p class="tool-description">Визуальный редактор для быстрого создания документов с таблицами и картинками, печатью и экспортом в PDF или ODT.</p>
+                    <a href="https://novosibman.github.io/toolz/#/toolz/pdf-maker" class="tool-link">Запустить инструмент &rarr;</a>
+                </div>
+            </article>
+            <article class="tool-card">
+                <a href="https://novosibman.github.io/toolz/#/toolz/json-formatter" class="tool-preview-link" aria-label="JSON Форматтер и валидатор">
+                    <img src="assets/preview-json-formatter.png" alt="JSON Форматтер и валидатор" class="tool-preview-img" loading="lazy" width="640" height="360">
+                </a>
+                <div class="tool-content">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg>
+                        </div>
+                        <h2 class="tool-name">JSON Форматтер и валидатор</h2>
+                    </div>
+                    <p class="tool-description">Форматирование, сжатие, сортировка ключей и проверка синтаксиса JSON с удобным просмотром дерева данных.</p>
+                    <a href="https://novosibman.github.io/toolz/#/toolz/json-formatter" class="tool-link">Запустить инструмент &rarr;</a>
+                </div>
+            </article>
+            <article class="tool-card">
+                <a href="https://novosibman.github.io/toolz/#/toolz/website-builder" class="tool-preview-link" aria-label="Конструктор сайтов">
+                    <img src="assets/preview-website-builder.png" alt="Конструктор сайтов" class="tool-preview-img" loading="lazy" width="640" height="360">
+                </a>
+                <div class="tool-content">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        </div>
+                        <h2 class="tool-name">Конструктор сайтов</h2>
+                    </div>
+                    <p class="tool-description">Создание лендингов и многостраничных сайтов с редакторами HTML/CSS, локальными картинками и экспортом в ZIP.</p>
+                    <a href="https://novosibman.github.io/toolz/#/toolz/website-builder" class="tool-link">Запустить инструмент &rarr;</a>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <script src="waves.js" defer></script>
+</body>
+</html>
